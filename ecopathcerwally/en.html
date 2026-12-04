@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ECOPATHCERWALLY | Refrigerant traceability and ClimateTech platform for ESG investors</title>
+<meta name="description" content="ClimateTech platform for the traceability and digital integrity of high-GWP refrigerants (2026–2030). Verifiable digital evidence aligned with Kigali, ISO 14064 and SEMARNAT. Request the Pitch Deck under NDA.">
+<link rel="canonical" href="https://ecopathcerwally.com/en/">
+<link rel="alternate" hreflang="es-MX" href="https://ecopathcerwally.com/">
+<link rel="alternate" hreflang="en" href="https://ecopathcerwally.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://ecopathcerwally.com/">
+<meta name="theme-color" content="#dceef2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ECOPATHCERWALLY | We know where every gram of refrigerant goes">
+<meta property="og:description" content="A platform that records every movement of refrigerant gas so companies, governments and auditors can verify it.">
+<meta property="og:url" content="https://ecopathcerwally.com/en/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b3a4a'/%3E%3Cpath d='M9 17h13a4 4 0 0 0 .5-8 6 6 0 0 0-11-1.500 4.300 4.300 0 0 0-6.500 2.500A3.500 3.500 0 0 0 9 17z' fill='%23fff'/%3E%3Cpath d='M7 22q3-2.500 6 0t6 0 6 0' fill='none' stroke='%239adbcf' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Fraunces;src:url(/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fraunces F";src:local("Georgia");size-adjust:104%;ascent-override:94%;descent-override:24%}
+:root{
+  --cielo:#eaf4f6;--alba:#dceef2;--nube:#fff;--mar:#0b3a4a;--fondo:#082c38;
+  --corr:#14848c;--brisa:#7fe3c4;--sol:#f6c66b;--tinta:#0b3a4a;--tenue:#3e5f69;--raya:#bcd6da;
+  --eo:cubic-bezier(0.23,1,0.32,1);--eio:cubic-bezier(0.77,0,0.175,1);
+  --d:Fraunces,"Fraunces F",ui-serif,Georgia,serif;
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cielo);color:var(--tinta);font:400 17px/1.6 var(--f);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--corr);outline-offset:3px;border-radius:6px}
+.w{width:min(1120px,100% - 44px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);letter-spacing:-.02em;font-weight:560}
+h1{font-size:clamp(2.7rem,9vw,5.6rem);line-height:1}
+h2{font-size:clamp(1.95rem,5.2vw,3.3rem);line-height:1.06;max-width:20ch}
+h3{font-size:1.32rem;line-height:1.2;letter-spacing:-.01em}
+p{color:var(--tenue)}
+.sub{max-width:60ch;margin-top:18px;font-size:1.08rem}
+.sec{padding:clamp(64px,10vw,120px) 0;position:relative}
+.mar{background:var(--mar);color:#fff}
+.mar p{color:#bcd9dc}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:50;background:rgba(234,244,246,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--raya)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:620 1.16rem/1 var(--d);letter-spacing:-.01em}
+.logo svg{width:38px;height:30px}
+nav ul{display:none;list-style:none;gap:28px}
+nav a{text-decoration:none;font-size:.95rem;color:var(--tenue);transition:color 160ms ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:600 1rem var(--f);text-decoration:none;border:2px solid var(--mar);cursor:pointer;transition:transform 160ms var(--eo),background-color 160ms ease,box-shadow 160ms var(--eo)}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--mar);color:#fff;box-shadow:5px 5px 0 var(--brisa)}
+.b2{background:transparent;color:var(--mar)}
+.mar .b1{background:#fff;color:var(--mar);border-color:#fff;box-shadow:5px 5px 0 var(--corr)}
+.nb{display:none;min-height:42px;padding:0 18px;font-size:.9rem;box-shadow:3px 3px 0 var(--brisa)}
+.menu{background:none;border:2px solid var(--mar);color:var(--mar);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.menu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mob{display:none;padding:6px 22px 24px;background:var(--cielo);border-top:1px solid var(--raya)}
+.mob.open{display:block}
+.mob a{display:block;padding:14px 2px;text-decoration:none;border-bottom:1px solid var(--raya);font:500 1.25rem var(--d)}
+.mob .btn{display:flex;margin-top:18px;border-bottom:2px solid var(--mar);font:600 1rem var(--f);color:#fff}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){nav a:hover{color:var(--tinta)}.b1:hover{box-shadow:7px 7px 0 var(--brisa)}.mar .b1:hover{box-shadow:7px 7px 0 var(--corr)}.b2:hover{background:#fff}}
+@media (min-width:960px){nav ul{display:flex}.nb{display:inline-flex}.menu{display:none}}
+
+/* dibujos */
+.ico{position:relative;width:54px;height:54px;flex:none}
+.ico::before{content:"";position:absolute;inset:8px -4px -4px 8px;background:var(--brisa);border-radius:46% 54% 60% 40%/52% 44% 56% 48%}
+.mar .ico::before{background:var(--corr)}
+.ico svg{position:relative;width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* portada */
+.hero{position:relative;background:#0a2a2e}
+.hpin{position:relative;overflow:hidden;min-height:calc(100svh - 64px);display:flex;align-items:flex-end;padding:120px 0 60px}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cv{opacity:0;transition:opacity 400ms ease}
+#cv.ok{opacity:1}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,36,.2),rgba(6,30,36,.16) 30%,rgba(6,30,36,.8))}
+.hero .w{position:relative;z-index:3}
+.hero h1{color:#fff;max-width:13ch;text-shadow:0 2px 26px rgba(6,30,36,.5)}
+.hero .lead{color:#f0f8f7;margin-top:20px;max-width:50ch;font-size:clamp(1.02rem,2.4vw,1.22rem);text-shadow:0 1px 12px rgba(6,30,36,.7)}
+.alin{margin-top:12px;font-size:.9rem;color:#d6ece9;max-width:46ch;text-shadow:0 1px 10px rgba(6,30,36,.7)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.cta .btn{flex:1 1 140px;padding:0 16px}
+.hero .b1{background:#fff;color:var(--mar);border-color:#fff}
+.hero .b2{color:#fff;border-color:#fff}
+.cap{position:absolute;right:14px;bottom:8px;font-size:.7rem;color:#e6f3f1;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.t2,.t3{display:none}
+.gran{font:560 clamp(2.1rem,6.6vw,4.6rem)/1.03 var(--d);letter-spacing:-.02em;color:#fff;max-width:15ch;text-shadow:0 2px 26px rgba(6,30,36,.55)}
+.t3 .btn{margin-top:26px}
+.vivo .hero{height:320vh}
+.vivo .hpin{position:sticky;top:64px;height:calc(100svh - 64px);min-height:0}
+.vivo .t{will-change:transform,opacity}
+.vivo .t2,.vivo .t3{display:block;position:absolute;left:0;right:0;bottom:0;opacity:0;visibility:hidden}
+@media (min-width:600px){.cta .btn{flex:0 0 auto;padding:0 26px}}
+@media (hover:hover) and (pointer:fine){.hero .b2:hover{background:rgba(255,255,255,.18)}}
+
+/* olas entre secciones */
+.ola{height:44px;overflow:hidden;position:relative;margin-bottom:-1px}
+.ola svg{position:absolute;left:0;bottom:0;width:2880px;height:44px;fill:currentColor}
+.ola .o2{opacity:.45;bottom:8px}
+.oa{background:var(--cielo);color:var(--mar)}
+.ob{background:var(--mar);color:var(--cielo)}
+.oc{background:var(--mar);color:var(--fondo)}
+
+/* escena del problema */
+.esc{position:relative;margin-top:44px}
+.pin{position:relative;overflow:hidden;background:#0a2a2e;padding:56px 0}
+.gris{position:absolute;inset:0;background:#7d7f78;mix-blend-mode:saturation;opacity:0}
+.tiz{position:absolute;inset:0;background:#6f6a58;opacity:0}
+.pasos{list-style:none;position:relative;z-index:3;display:grid;gap:22px}
+.pasos li{max-width:560px;background:rgba(255,255,255,.93);border-radius:28px;padding:24px 26px;box-shadow:8px 8px 0 var(--brisa)}
+.pasos h3{font-size:clamp(1.6rem,4.6vw,2.7rem);line-height:1.04;margin-bottom:12px}
+.pasos p{color:var(--tinta);font-size:clamp(1.02rem,1.8vw,1.2rem)}
+.vivo .esc{height:330vh}
+.vivo .pin{position:sticky;top:64px;height:calc(100svh - 64px);padding:0;display:flex;align-items:center}
+.vivo .gris{opacity:1}.vivo .tiz{opacity:.45}
+.vivo .pasos{display:block;width:100%;height:60%}
+.vivo .pasos li{position:absolute;left:0;top:50%;margin-top:-120px;opacity:0;will-change:transform,opacity}
+
+/* solución */
+.mods{display:grid;gap:34px 48px;margin-top:52px}
+.mods div{display:flex;gap:20px;align-items:flex-start}
+.mods h3{margin-bottom:6px}
+.mods p{font-size:.98rem}
+@media (min-width:760px){.mods{grid-template-columns:1fr 1fr}}
+.para{margin-top:56px;font:500 clamp(1.3rem,3.2vw,1.9rem)/1.3 var(--d);max-width:30ch;color:#fff}
+.mar .para{color:#fff}
+.nota{margin-top:30px;padding:18px 22px;border:2px dashed var(--corr);border-radius:22px;font-size:.95rem;max-width:64ch}
+.nota strong{color:inherit}
+.mar .nota{border-color:var(--brisa)}
+
+/* visión */
+.vis{display:grid;gap:40px;align-items:center}
+.vis svg{width:min(420px,100%);height:auto;overflow:visible}
+.cita{font:480 clamp(1.4rem,3.4vw,2rem)/1.3 var(--d);color:var(--tinta);margin-top:24px;max-width:26ch}
+.tres{list-style:none;display:grid;gap:18px;margin-top:34px}
+.tres li{padding-left:22px;border-left:3px solid var(--brisa)}
+.tres b{font:600 1.15rem var(--d);display:block}
+@media (min-width:900px){.vis{grid-template-columns:1.15fr 1fr;gap:70px}}
+
+/* marco */
+.norm{display:grid;gap:40px;margin-top:46px}
+.norm h3{font:600 .95rem var(--f);letter-spacing:0;color:var(--corr);margin-bottom:10px}
+.norm ul{list-style:none}
+.norm li{font:520 clamp(1.5rem,4.4vw,2.3rem)/1.25 var(--d);border-bottom:1px solid var(--raya);padding:8px 0}
+.chico{font-size:.84rem;margin-top:26px;max-width:68ch}
+@media (min-width:760px){.norm{grid-template-columns:1fr 1fr;gap:64px}}
+
+/* contacto */
+.caja{display:grid;gap:36px}
+.panel{background:#fff;color:var(--tinta);border-radius:34px;padding:clamp(24px,5vw,44px);box-shadow:10px 10px 0 var(--corr)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:.88rem;color:var(--tenue)}
+input,textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:16px;border:2px solid var(--raya);background:#f6fbfb;color:var(--tinta);font:400 16px var(--f);transition:border-color 160ms ease}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--corr)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;line-height:1.4}
+.chk input{width:22px;min-height:22px;margin-top:1px;flex:none;accent-color:var(--mar)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.panel .btn{box-shadow:5px 5px 0 var(--brisa);background:var(--mar);color:#fff;border-color:var(--mar)}
+#fm{min-height:1.4em;font-size:.94rem;color:var(--corr);font-weight:600}
+#fm.err{color:#b3261e}
+@media (min-width:900px){.caja{grid-template-columns:1fr 1.05fr;align-items:start;gap:64px}}
+footer{background:var(--fondo);color:#a9c9cd;padding:40px 0 64px;font-size:.88rem}
+footer .w{display:grid;gap:16px}
+footer p{color:#a9c9cd;max-width:78ch}
+footer a,footer strong{color:#fff}
+
+/* movimiento: solo con .vivo (se activa sin "reducir movimiento") */
+@keyframes corre{to{transform:translateX(-240px)}}
+@keyframes sube{from{transform:translateY(26px);opacity:0}}
+@keyframes flota{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.7}100%{transform:translate3d(var(--dx),-70vh,0);opacity:0}}
+@keyframes respira{from{transform:translate3d(0,0,0)}to{transform:translate3d(12px,0,0)}}
+.aire{display:none}
+.vivo .aire{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aire i{position:absolute;bottom:-12px;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 14px 4px rgba(255,255,255,.35);opacity:0;animation:flota 11s var(--eo) infinite paused}
+.vivo .hero.air .aire i{animation-play-state:running}
+.aire i:nth-child(1){left:8%;--dx:30px;animation-delay:0s}
+.aire i:nth-child(2){left:22%;--dx:-24px;animation-delay:2.2s;width:6px;height:6px;animation-duration:13s}
+.aire i:nth-child(3){left:37%;--dx:40px;animation-delay:4.4s}
+.aire i:nth-child(4){left:52%;--dx:-34px;animation-delay:1.1s;width:7px;height:7px;animation-duration:14s}
+.aire i:nth-child(5){left:66%;--dx:26px;animation-delay:6s}
+.aire i:nth-child(6){left:79%;--dx:-30px;animation-delay:3.3s;width:6px;height:6px;animation-duration:12s}
+.aire i:nth-child(7){left:91%;--dx:-20px;animation-delay:7.5s}
+.vivo [data-rv].in .resp path{animation:respira 4.5s ease-in-out infinite alternate}
+.vivo [data-rv].in .resp path:nth-child(2){animation-delay:-1.5s}
+.vivo [data-rv].in .resp path:nth-child(3){animation-delay:-3s}
+.vivo .mv{animation:corre 9s linear infinite paused}
+.vivo .on .mv{animation-play-state:running}
+.vivo .m2{animation-duration:13s}.vivo .m3{animation-duration:17s}.vivo .m4{animation-duration:23s}
+.vivo .hero h1,.vivo .hero .lead,.vivo .hero .alin,.vivo .hero .cta{animation:sube 500ms var(--eo) both}
+.vivo .hero .lead{animation-delay:90ms}.vivo .hero .alin{animation-delay:150ms}.vivo .hero .cta{animation-delay:200ms}
+.vivo [data-rv]{clip-path:inset(0 0 98% 0);transition:clip-path 600ms var(--eio)}
+.vivo [data-rv=x]{clip-path:inset(0 98% 0 0);transition-duration:900ms}
+.vivo [data-rv].in{clip-path:inset(-20% -20% -20% -20%)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://ecopathcerwally.com/#org","name":"ECOPATHCERWALLY","url":"https://ecopathcerwally.com/en/","description":"Technology platform for the traceability and digital integrity of high-GWP refrigerants and environmental sustainability.","areaServed":"MX","knowsAbout":["Refrigerants","GWP","Kigali Amendment","ISO 14064","Environmental traceability","ESG"]},
+{"@type":"SoftwareApplication","name":"ECOPATHCERWALLY","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Modular platform that centralizes refrigerant inventories, recovery, certifications and verifiable digital evidence.","publisher":{"@id":"https://ecopathcerwally.com/#org"}},
+{"@type":"WebSite","name":"ECOPATHCERWALLY","url":"https://ecopathcerwally.com/en/","inLanguage":"en"}
+]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="s-nube" viewBox="-6 -36 348 206"><path d="M70 150h190a48 48 0 0 0 6-95.600A72 72 0 0 0 130 40a52 52 0 0 0-78 30A41 41 0 0 0 70 150z" transform="translate(12 12)" style="fill:var(--ct,#bfe3e0)"/><path d="M70 150h190a48 48 0 0 0 6-95.600A72 72 0 0 0 130 40a52 52 0 0 0-78 30A41 41 0 0 0 70 150z" style="fill:var(--cf,#fff)" stroke="#0b3a4a" stroke-width="3.500" stroke-linejoin="round"/></symbol>
+<symbol id="s-ola" viewBox="0 0 2880 44" preserveAspectRatio="none"><path d="M0 22q60-28 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0V44H0z"/></symbol>
+<symbol id="s-marca" viewBox="0 0 76 60"><path d="M18 34h36a10 10 0 0 0 1.200-20A15 15 0 0 0 27 9.500 11 11 0 0 0 10.500 16 8.500 8.500 0 0 0 18 34z" fill="#fff" stroke="#0b3a4a" stroke-width="3" stroke-linejoin="round"/><path d="M6 44q7-6 14 0t14 0t14 0t14 0M14 54q7-6 14 0t14 0t14 0" fill="none" stroke="#14848c" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="i-inv" viewBox="0 0 54 54"><rect x="18" y="16" width="18" height="30" rx="7"/><path d="M23 16v-5h8v5M21 28h12M21 35h12"/></symbol>
+<symbol id="i-rec" viewBox="0 0 54 54"><path d="M40 27a13 13 0 0 0-22-9l-4 4M14 14v8h8M14 27a13 13 0 0 0 22 9l4-4M40 40v-8h-8"/></symbol>
+<symbol id="i-rie" viewBox="0 0 54 54"><path d="M27 10l18 32H9l18-32zM27 23v9M27 37v.500"/></symbol>
+<symbol id="i-doc" viewBox="0 0 54 54"><path d="M31 9H17a3 3 0 0 0-3 3v30a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3V18l-9-9zM31 9v9h9M21 28h12M21 35h8"/></symbol>
+<symbol id="i-esg" viewBox="0 0 54 54"><path d="M10 10v34h34M17 35l8-10 6 6 11-14"/></symbol>
+<symbol id="i-inm" viewBox="0 0 54 54"><rect x="13" y="25" width="28" height="19" rx="5"/><path d="M19 25v-6a8 8 0 0 1 16 0v6M27 32v5"/></symbol>
+</defs>
+</svg>
+
+<header>
+<div class="w nav">
+  <a class="logo" href="#top" aria-label="Ecopathcerwally, home"><svg><use href="#s-marca"/></svg>Ecopathcerwally</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#problema">Problem</a></li>
+      <li><a href="#solucion">Solution</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#marco">Regulatory framework</a></li>
+      <li><a href="#contacto">Contact</a></li><li><a href="/" hreflang="es-MX" lang="es-MX">Español</a></li>
+    </ul>
+  </nav>
+  <a class="btn b1 nb" href="#contacto">Request the Pitch Deck</a>
+  <button class="menu" id="mb" aria-expanded="false" aria-controls="mob" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 8q4-3 8 0t8 0M4 16q4-3 8 0t8 0"/></svg></button>
+</div>
+<div class="mob" id="mob">
+  <a href="#problema">Problem</a><a href="#solucion">Solution</a><a href="#vision">Vision</a><a href="#marco">Regulatory framework</a><a href="#contacto">Contact</a><a href="/" hreflang="es-MX" lang="es-MX">Español</a>
+  <a class="btn b1" href="#contacto">Request the Pitch Deck</a>
+</div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero" aria-labelledby="h1">
+  <div class="hpin">
+    <picture><source media="(max-width:700px)" srcset="/m/poster-m.webp" width="600" height="960"><img class="bg" src="/m/poster-d.webp" width="1280" height="720" alt="Clean river between green hills and clouds, 3D rendering" fetchpriority="high" decoding="async"></picture>
+    <canvas class="bg" id="cv" width="960" height="540" aria-hidden="true"></canvas>
+    <div class="velo" aria-hidden="true"></div>
+    <div class="aire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="w">
+      <div class="t t1">
+        <h1 id="h1">We know where every gram of refrigerant goes.</h1>
+        <p class="lead">A platform that records every movement of refrigerant gas (how much is bought, used, recovered and disposed of) so companies, governments and auditors can verify it.</p>
+        <p class="alin">Built for what is coming in 2026–2030: the Montreal Protocol, the Kigali Amendment, ISO 14064 and SEMARNAT.</p>
+        <div class="cta">
+          <a class="btn b1" href="#contacto">Talk to the team</a>
+          <a class="btn b2" href="#solucion">See how it works</a>
+        </div>
+      </div>
+      <div class="t t2" aria-hidden="true"><p class="gran">Every refrigerant gas, with a verifiable history.</p></div>
+      <div class="t t3" aria-hidden="true"><p class="gran">Clean air stops being a promise and becomes data.</p><a class="btn b1" href="#contacto" tabindex="-1">Request the Pitch Deck</a></div>
+    </div>
+    <span class="cap">AI-generated illustration</span>
+  </div>
+</section>
+
+<section class="sec" id="problema" aria-labelledby="h-prob" style="padding-bottom:0">
+  <div class="w">
+    <h2 id="h-prob" data-rv>The air carries gases that almost no one can trace</h2>
+    <p class="sub">Refrigeration and air conditioning are everywhere. Their gases can trap hundreds or thousands of times more heat than CO₂, and the records that back up how they are handled remain scattered and easy to question.</p>
+  </div>
+  <div class="esc" id="esc">
+    <div class="pin" id="pin">
+      <video class="bg" id="vd" muted playsinline loop preload="none" data-poster="/m/aire.webp" data-src="/m/aire.mp4" width="960" height="540" aria-hidden="true"></video>
+      <div class="gris" id="smog" aria-hidden="true"></div>
+      <div class="tiz" id="tiz" aria-hidden="true"></div>
+      <span class="cap">AI-generated illustration</span>
+      <div class="w">
+        <ul class="pasos" id="pasos">
+          <li><h3>Climate impact</h3><p>Refrigerant gases with a high global warming potential (GWP) warm the planet disproportionately when they leak or are not properly recovered.</p></li>
+          <li><h3>Regulatory pressure 2026–2030</h3><p>The Montreal Protocol and the Kigali Amendment phase these gases down step by step. Every company will have to show what it uses, where, and how it recovers it.</p></li>
+          <li><h3>No reliable traceability</h3><p>Without solid evidence there is a risk of fines, doubtful environmental reports and records that are altered without a trace.</p></li>
+          <li><h3>The way out: every gram leaves a trace</h3><p>When every movement of gas is recorded and cannot be erased, clean air stops being a promise and becomes data.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ola oa" aria-hidden="true"><svg class="mv m2 o2"><use href="#s-ola"/></svg><svg class="mv"><use href="#s-ola"/></svg></div>
+<section class="sec mar" id="solucion" aria-labelledby="h-sol">
+  <div class="w">
+    <h2 id="h-sol" data-rv>An ecosystem to manage, verify and report</h2>
+    <p class="sub">ECOPATHCERWALLY brings daily operations and the evidence behind every movement together in a single modular platform.</p>
+    <div class="mods">
+      <div><span class="ico"><svg><use href="#i-inv"/></svg></span><span><h3>Refrigerant inventories</h3><p>Centralized control of stock, gas types and movements.</p></span></div>
+      <div><span class="ico"><svg><use href="#i-rec"/></svg></span><span><h3>Recovery traceability</h3><p>Tracking of the gas from use to recovery or disposal.</p></span></div>
+      <div><span class="ico"><svg><use href="#i-rie"/></svg></span><span><h3>Operational risk assessment</h3><p>Gaps and alerts caught before they turn into penalties.</p></span></div>
+      <div><span class="ico"><svg><use href="#i-doc"/></svg></span><span><h3>Document automation</h3><p>Certifications, logbooks and reports with less manual entry.</p></span></div>
+      <div><span class="ico"><svg><use href="#i-esg"/></svg></span><span><h3>Environmental indicators (ESG)</h3><p>Environmental figures ready to report to partners and investors.</p></span></div>
+      <div><span class="ico"><svg><use href="#i-inm"/></svg></span><span><h3>Immutable digital evidence</h3><p>Records that, once issued, cannot be altered without leaving a verifiable trace.</p></span></div>
+    </div>
+    <p class="para">Built for certified technicians, suppliers, manufacturers, training bodies, companies, governments, citizens and auditors.</p>
+    <p class="nota"><strong>Intellectual property protected.</strong> Only the conceptual level is shown here. The architecture, requirements and logical design are shared only under a non-disclosure agreement (NDA).</p>
+  </div>
+</section>
+<div class="ola ob" aria-hidden="true"><svg class="mv m2 o2"><use href="#s-ola"/></svg><svg class="mv"><use href="#s-ola"/></svg></div>
+
+<section class="sec" id="vision" aria-labelledby="h-vis">
+  <div class="w vis">
+    <div>
+      <h2 id="h-vis" data-rv>Our goal: to be the reference in the environmental care of refrigeration</h2>
+      <p class="cita">Data that cannot be quietly altered: the basis for companies, governments and citizens to trust what is reported.</p>
+      <ul class="tres">
+        <li><b>Transparency</b><p>Every movement is documented and available to whoever needs to verify it.</p></li>
+        <li><b>Traceability</b><p>From inventory to recovery, with a continuous chain of evidence.</p></li>
+        <li><b>Integrity</b><p>Verifiable, tamper-resistant records.</p></li>
+      </ul>
+    </div>
+    <svg data-rv="x" viewBox="0 0 430 330" role="img" aria-label="Drawing: a refrigerant cylinder connected to a clean cloud from which waves of air flow" fill="none" stroke="#0b3a4a" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="52" y="142" width="96" height="170" rx="30" fill="#9adbcf" stroke="none"/>
+      <rect x="40" y="130" width="96" height="170" rx="30" fill="#fff"/>
+      <path d="M72 130v-22h32v22M64 104h48M58 190h60M58 214h60" />
+      <circle cx="88" cy="252" r="14" fill="#f6c66b"/>
+      <path d="M88 104C88 44 150 30 176 76s34 64 66 44"/>
+      <use href="#s-nube" x="196" y="6" width="230" height="136" stroke="none"/>
+      <path d="M286 92l14 14 26-30" stroke="#14848c" stroke-width="5"/>
+      <g class="resp" stroke="#14848c"><path d="M210 190q18-14 36 0t36 0t36 0t36 0t36 0"/><path d="M236 226q18-14 36 0t36 0t36 0t36 0" stroke="#9adbcf"/><path d="M262 262q18-14 36 0t36 0t36 0"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="sec" id="marco" aria-labelledby="h-marco" style="padding-top:0">
+  <div class="w">
+    <h2 id="h-marco" data-rv>Aligned with the standards an investor recognizes</h2>
+    <div class="norm">
+      <div><h3>Environment and measurement</h3><ul><li>ISO 14064</li><li>IPMVP</li><li>Kigali Amendment</li><li>SEMARNAT</li></ul></div>
+      <div><h3>Information security</h3><ul><li>ISO/IEC 27001</li><li>NIST</li><li>OWASP Top 10</li><li>OAuth 2.0 / JWT</li></ul></div>
+    </div>
+    <p class="chico">These references indicate the framework the platform design is aligned with. They are not a certification, nor a statement of compliance by the institutions mentioned.</p>
+  </div>
+</section>
+
+<div class="ola oa" aria-hidden="true"><svg class="mv m2 o2"><use href="#s-ola"/></svg><svg class="mv"><use href="#s-ola"/></svg></div>
+<section class="sec mar" id="contacto" aria-labelledby="h-con">
+  <div class="w caja">
+    <div>
+      <h2 id="h-con" data-rv>Request the Pitch Deck or a call</h2>
+      <p class="sub">We work with investors and environmental impact funds. The full material (presentation and technical documents) is delivered after signing a non-disclosure agreement (NDA).</p>
+      <p class="nota"><strong>Confidential.</strong> Do not send sensitive information in this form. We will reply with the NDA process.</p>
+    </div>
+    <div class="panel">
+      <form id="f" novalidate>
+        <label>Name<input name="nombre" autocomplete="name" required maxlength="120"></label>
+        <label>Company or fund<input name="empresa" autocomplete="organization" required maxlength="160"></label>
+        <label>Work email<input name="correo" type="email" autocomplete="email" required maxlength="160"></label>
+        <label>Message<textarea name="mensaje" required maxlength="1500" placeholder="Pitch Deck under NDA, a meeting or your question"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="web" tabindex="-1" autocomplete="off"></label></div>
+        <label class="chk"><input type="checkbox" name="ok" required><span>I agree that my data may be used only to respond to this request.</span></label>
+        <button class="btn" type="submit" id="sb">Request access</button>
+        <p id="fm" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<div class="ola oc" aria-hidden="true"><svg class="mv"><use href="#s-ola"/></svg></div>
+<footer>
+  <div class="w">
+    <strong>ECOPATHCERWALLY</strong>
+    <p>© 2026 ECOPATHCERWALLY. All rights reserved.</p>
+    <p><strong>Confidentiality and intellectual property notice.</strong> The work, its specification, architecture and logical design are registered with Mexico's National Copyright Institute (<a href="https://www.indautor.gob.mx" target="_blank" rel="noopener noreferrer">indautor.gob.mx</a>). Protection before the Mexican Institute of Industrial Property (<a href="https://www.gob.mx/impi" target="_blank" rel="noopener noreferrer">IMPI</a>) is pending. Technical information and trade secrets are shared only under a confidentiality agreement. Reproduction, use or disclosure without written authorization is prohibited.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var d=document,w=window,g=function(i){return d.getElementById(i)};
+function cl(v){return v<0?0:v>1?1:v}
+/* menú */
+var mb=g("mb"),mob=g("mob");
+mb.addEventListener("click",function(){var o=mob.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+mob.addEventListener("click",function(e){if(e.target.tagName==="A"){mob.classList.remove("open");mb.setAttribute("aria-expanded","false")}});
+
+/* formulario */
+var f=g("f"),fm=g("fm"),sb=g("sb");
+f.addEventListener("submit",function(e){
+  e.preventDefault();fm.className="";
+  var fd=new FormData(f),o={};fd.forEach(function(v,k){o[k]=v});
+  if(!o.nombre||!o.empresa||!/^\S+@\S+\.\S+$/.test(o.correo||"")||!o.mensaje||!o.ok){fm.className="err";fm.textContent="Missing data: fill in every field, use a valid email and tick the box.";return}
+  sb.disabled=true;fm.textContent="Sending request…";
+  fetch("/api/contacto",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)})
+   .then(function(r){if(!r.ok)throw 0;f.reset();fm.textContent="Request sent. We will reply with the NDA process."})
+   .catch(function(){fm.className="err";fm.textContent="The request was not sent. Check your connection and try again."})
+   .then(function(){sb.disabled=false});
+});
+
+/* movimiento */
+if(w.matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in w)){g("vd").poster=g("vd").getAttribute("data-poster");return}
+d.documentElement.classList.add("vivo");
+var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});
+[].forEach.call(d.querySelectorAll("[data-rv]"),function(el){rv.observe(el)});
+
+var hero=g("hero");new IntersectionObserver(function(es){hero.classList.toggle("air",es[0].isIntersecting&&!d.hidden)}).observe(hero);
+var hp=hero.firstElementChild,esc=g("esc"),pin=g("pin"),hV=true,eV=false,run=false;
+var cv=g("cv"),cx=cv.getContext("2d"),vd=g("vd"),smog=g("smog"),tiz=g("tiz");
+var T=[].slice.call(hero.querySelectorAll(".t")),li=[].slice.call(g("pasos").children);
+var mov=w.matchMedia("(max-width:700px)").matches,dir=mov?"/m/m/":"/m/d/",N=mov?72:96,im=[],cur=-1,ini=false;
+var hH=1,hP=1,eH=1,pH=1;
+if(mov){cv.width=480;cv.height=768}
+function mide(){hH=hero.offsetHeight;hP=hp.offsetHeight;eH=esc.offsetHeight;pH=pin.offsetHeight}
+/* los cuadros se bajan hasta el primer scroll o toque, de 4 en 4 */
+function carga(){
+  if(ini)return;ini=true;var i=0,act=0;
+  function sig(){while(act<4&&i<N){(function(k){var m=new Image();act++;
+    m.onload=function(){im[k]=m;act--;cur=-1;if(k===0)cv.classList.add("ok");sig()};
+    m.onerror=function(){act--;sig()};m.src=dir+("00"+(k+1)).slice(-3)+".webp"})(i++)}}
+  sig();
+}
+["scroll","touchstart","wheel","keydown"].forEach(function(ev){w.addEventListener(ev,carga,{passive:true,once:true})});
+function st(el,o,y){el.style.opacity=o.toFixed(3);el.style.transform="translate3d(0,"+y.toFixed(1)+"px,0)";el.style.visibility=o>0?"visible":"hidden"}
+function tick(){
+  if(hV){
+    var p=cl(w.scrollY/((hH-hP)||1)),k=Math.round(p*(N-1));
+    while(k>=0&&!im[k])k--;
+    if(k>=0&&k!==cur){cx.drawImage(im[k],0,0);cur=k}
+    st(T[0],1-cl((p-.07)/.12),-p*180);
+    st(T[1],Math.min(cl((p-.3)/.1),1-cl((p-.56)/.1)),(.46-p)*140);
+    var b=cl((p-.74)/.1);st(T[2],b,(1-b)*36);
+  }
+  if(eV){
+    var q=cl((64-esc.getBoundingClientRect().top)/((eH-pH)||1)),z=cl((q-.6)/.25);z=z*z*(3-2*z);
+    for(var i=0;i<4;i++){
+      var l=q*4-i,o=l<0||l>1&&i<3?0:i===3?cl(l/.22):i===0?cl((1-l)/.2):cl(Math.min(l/.2,(1-l)/.2));
+      st(li[i],o,(.5-cl(l))*44);
+    }
+    smog.style.opacity=(1-z).toFixed(3);tiz.style.opacity=((1-z)*.45).toFixed(3);
+  }
+  if(hV||eV)requestAnimationFrame(tick);else run=false;
+}
+function go(){if(!run){run=true;requestAnimationFrame(tick)}}
+var vis=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.target===hero)hV=e.isIntersecting;
+  else if(e.target===esc){eV=e.isIntersecting;
+    if(eV){if(!vd.getAttribute("src")){vd.poster=vd.getAttribute("data-poster");vd.src=vd.getAttribute("data-src")}var pr=vd.play();if(pr&&pr.catch)pr.catch(function(){})}else vd.pause();
+  }
+  e.target.classList.toggle("on",e.isIntersecting);
+});if(hV||eV)go()},{rootMargin:"200px 0px"});
+vis.observe(hero);vis.observe(esc);
+[].forEach.call(d.querySelectorAll(".ola"),function(el){vis.observe(el)});
+w.addEventListener("resize",mide);
+mide();go();
+})();
+</script>
+</body>
+</html>

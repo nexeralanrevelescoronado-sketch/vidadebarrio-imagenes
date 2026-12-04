@@ -14,7 +14,7 @@ const BASE = {
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
 };
-let PAGE = null;
+const PAGES = {};
 
 function json(o, s) {
   return new Response(JSON.stringify(o), { status: s || 200, headers: Object.assign({ "Content-Type": "application/json", "Cache-Control": "no-store" }, BASE) });
@@ -37,12 +37,12 @@ async function b64(s) {
   let t = ""; for (const b of d) t += String.fromCharCode(b);
   return "'sha256-" + btoa(t) + "'";
 }
-async function page(env, ctx) {
-  if (PAGE) return PAGE;
-  const key = "page:" + REV;
+async function page(env, ctx, file) {
+  if (PAGES[file]) return PAGES[file];
+  const key = "page:" + REV + ":" + file;
   let html = await env.LEADS.get(key);
   if (!html) {
-    const buf = await pull("index.html");
+    const buf = await pull(file);
     if (!buf) return null;
     html = new TextDecoder().decode(buf);
     ctx.waitUntil(env.LEADS.put(key, html));
@@ -51,8 +51,8 @@ async function page(env, ctx) {
   for (const m of html.matchAll(/<style>([\s\S]*?)<\/style>/g)) st.push(await b64(m[1]));
   for (const m of html.matchAll(/<script(?: [^>]*)?>([\s\S]*?)<\/script>/g)) sc.push(await b64(m[1]));
   const csp = ["default-src 'none'", "img-src 'self' data:", "media-src 'self'", "font-src 'self'", "style-src " + st.join(" "), "style-src-attr 'unsafe-inline'", "script-src " + sc.join(" "), "connect-src 'self'", "form-action 'self'", "base-uri 'none'", "frame-ancestors 'none'"].join("; ");
-  PAGE = { html, csp };
-  return PAGE;
+  PAGES[file] = { html, csp };
+  return PAGES[file];
 }
 async function asset(req, ctx, name) {
   const type = TYPES[name.split(".").pop()];
@@ -109,9 +109,10 @@ export default {
       return asset(req, ctx, name);
     }
     if (u.pathname === "/robots.txt") return new Response("User-agent: *\nAllow: /\nSitemap: https://ecopathcerwally.com/sitemap.xml\n", { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
-    if (u.pathname === "/sitemap.xml") return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://ecopathcerwally.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url></urlset>', { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
-    if (u.pathname !== "/") return new Response("No encontrado", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-    const pg = await page(env, ctx);
+    if (u.pathname === "/sitemap.xml") return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://ecopathcerwally.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url><url><loc>https://ecopathcerwally.com/en/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url></urlset>', { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+    const EN = u.pathname === "/en" || u.pathname === "/en/";
+    if (u.pathname !== "/" && !EN) return new Response("No encontrado", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    const pg = await page(env, ctx, EN ? "en.html" : "index.html");
     if (!pg) return new Response("Sitio en mantenimiento, vuelve en un momento.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "30", "Cache-Control": "no-store" } });
     return new Response(req.method === "HEAD" ? null : pg.html, { headers: Object.assign({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Content-Security-Policy": pg.csp }, BASE) });
   }
