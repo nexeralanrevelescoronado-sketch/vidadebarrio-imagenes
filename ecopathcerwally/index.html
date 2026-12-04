@@ -172,6 +172,22 @@ footer a,footer strong{color:#fff}
 /* movimiento: solo con .vivo (se activa sin "reducir movimiento") */
 @keyframes corre{to{transform:translateX(-240px)}}
 @keyframes sube{from{transform:translateY(26px);opacity:0}}
+@keyframes flota{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.7}100%{transform:translate3d(var(--dx),-70vh,0);opacity:0}}
+@keyframes respira{from{transform:translate3d(0,0,0)}to{transform:translate3d(12px,0,0)}}
+.aire{display:none}
+.vivo .aire{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aire i{position:absolute;bottom:-12px;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 14px 4px rgba(255,255,255,.35);opacity:0;animation:flota 11s var(--eo) infinite paused}
+.vivo .hero.air .aire i{animation-play-state:running}
+.aire i:nth-child(1){left:8%;--dx:30px;animation-delay:0s}
+.aire i:nth-child(2){left:22%;--dx:-24px;animation-delay:2.2s;width:6px;height:6px;animation-duration:13s}
+.aire i:nth-child(3){left:37%;--dx:40px;animation-delay:4.4s}
+.aire i:nth-child(4){left:52%;--dx:-34px;animation-delay:1.1s;width:7px;height:7px;animation-duration:14s}
+.aire i:nth-child(5){left:66%;--dx:26px;animation-delay:6s}
+.aire i:nth-child(6){left:79%;--dx:-30px;animation-delay:3.3s;width:6px;height:6px;animation-duration:12s}
+.aire i:nth-child(7){left:91%;--dx:-20px;animation-delay:7.5s}
+.vivo [data-rv].in .resp path{animation:respira 4.5s ease-in-out infinite alternate}
+.vivo [data-rv].in .resp path:nth-child(2){animation-delay:-1.5s}
+.vivo [data-rv].in .resp path:nth-child(3){animation-delay:-3s}
 .vivo .mv{animation:corre 9s linear infinite paused}
 .vivo .on .mv{animation-play-state:running}
 .vivo .m2{animation-duration:13s}.vivo .m3{animation-duration:17s}.vivo .m4{animation-duration:23s}
@@ -231,6 +247,7 @@ footer a,footer strong{color:#fff}
     <picture><source media="(max-width:700px)" srcset="/m/poster-m.webp" width="600" height="960"><img class="bg" src="/m/poster-d.webp" width="1280" height="720" alt="Río limpio entre cerros verdes y nubes, representación en 3D" fetchpriority="high" decoding="async"></picture>
     <canvas class="bg" id="cv" width="960" height="540" aria-hidden="true"></canvas>
     <div class="velo" aria-hidden="true"></div>
+    <div class="aire" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="w">
       <div class="t t1">
         <h1 id="h1">Sabemos a dónde va cada gramo de refrigerante.</h1>
@@ -241,7 +258,7 @@ footer a,footer strong{color:#fff}
           <a class="btn b2" href="#solucion">Ver cómo funciona</a>
         </div>
       </div>
-      <div class="t t2" aria-hidden="true"><p class="gran">Transparencia, trazabilidad e integridad en cada movimiento de gas.</p></div>
+      <div class="t t2" aria-hidden="true"><p class="gran">Cada gas refrigerante, con su historial comprobable.</p></div>
       <div class="t t3" aria-hidden="true"><p class="gran">El aire limpio deja de ser promesa y se vuelve dato.</p><a class="btn b1" href="#contacto" tabindex="-1">Solicitar Pitch Deck</a></div>
     </div>
     <span class="cap">Ilustración generada con IA</span>
@@ -309,7 +326,7 @@ footer a,footer strong{color:#fff}
       <path d="M88 104C88 44 150 30 176 76s34 64 66 44"/>
       <use href="#s-nube" x="196" y="6" width="230" height="136" stroke="none"/>
       <path d="M286 92l14 14 26-30" stroke="#14848c" stroke-width="5"/>
-      <g stroke="#14848c"><path d="M210 190q18-14 36 0t36 0t36 0t36 0t36 0"/><path d="M236 226q18-14 36 0t36 0t36 0t36 0" stroke="#9adbcf"/><path d="M262 262q18-14 36 0t36 0t36 0"/></g>
+      <g class="resp" stroke="#14848c"><path d="M210 190q18-14 36 0t36 0t36 0t36 0t36 0"/><path d="M236 226q18-14 36 0t36 0t36 0t36 0" stroke="#9adbcf"/><path d="M262 262q18-14 36 0t36 0t36 0"/></g>
     </svg>
   </div>
 </section>
@@ -386,7 +403,8 @@ d.documentElement.classList.add("vivo");
 var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});
 [].forEach.call(d.querySelectorAll("[data-rv]"),function(el){rv.observe(el)});
 
-var hero=g("hero"),hp=hero.firstElementChild,esc=g("esc"),pin=g("pin"),hV=true,eV=false,run=false;
+var hero=g("hero");new IntersectionObserver(function(es){hero.classList.toggle("air",es[0].isIntersecting&&!d.hidden)}).observe(hero);
+var hp=hero.firstElementChild,esc=g("esc"),pin=g("pin"),hV=true,eV=false,run=false;
 var cv=g("cv"),cx=cv.getContext("2d"),vd=g("vd"),smog=g("smog"),tiz=g("tiz");
 var T=[].slice.call(hero.querySelectorAll(".t")),li=[].slice.call(g("pasos").children);
 var mov=w.matchMedia("(max-width:700px)").matches,dir=mov?"/m/m/":"/m/d/",N=mov?72:96,im=[],cur=-1,ini=false;
